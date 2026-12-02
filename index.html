@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goalkeeper Grid</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">GG</div>
+        <div><p class="eyebrow">SPORTS • EASY</p><h1>Goalkeeper <span>Grid</span></h1></div>
+      </div>
+      <button class="sound-btn" id="soundBtn" aria-label="Toggle sound">♪ <span>Sound: Off</span></button>
+    </header>
+
+    <section class="hud">
+      <div class="hud-card"><span class="hud-label">LEVEL</span><strong id="levelValue">01 / 08</strong></div>
+      <div class="hud-card"><span class="hud-label">SAVES</span><strong id="savesValue">0</strong></div>
+      <div class="hud-card"><span class="hud-label">SHOTS</span><strong id="shotsValue">0 / 5</strong></div>
+      <div class="hud-card"><span class="hud-label">TARGET</span><strong id="targetValue">3 saves</strong></div>
+    </section>
+
+    <section class="arena-wrap">
+      <div class="arena-heading">
+        <div><span class="live-dot"></span><span id="levelName">WARM UP</span></div>
+        <p id="hintText">Read the angle. Move into position.</p>
+      </div>
+      <div class="arena">
+        <canvas id="gameCanvas" width="900" height="540" aria-label="Goalkeeper Grid game field"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-card">
+            <div class="overlay-icon" id="overlayIcon">🥅</div>
+            <p class="eyebrow" id="overlayEyebrow">READY, KEEPER?</p>
+            <h2 id="overlayTitle">Guard your goal.</h2>
+            <p id="overlayMessage">Move left and right to block the incoming shots. Complete all 8 levels!</p>
+            <button class="primary-btn" id="startBtn">Start Game <span>→</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="controls-row">
+        <div class="control-hint"><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd><span>Move goalkeeper</span></div>
+        <div class="control-hint"><span class="touch-icon">☝</span><span>Drag / tap on the field</span></div>
+      </div>
+      <div class="mobile-controls">
+        <button id="leftBtn" aria-label="Move left">←</button>
+        <span>MOVE</span>
+        <button id="rightBtn" aria-label="Move right">→</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div><span class="footer-dot"></span> 8 LEVELS <span class="footer-sep">/</span> ANGLE-BASED SAVES</div>
+      <button id="restartBtn" class="text-btn">↻ Restart level</button>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
