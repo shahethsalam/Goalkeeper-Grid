@@ -18,6 +18,8 @@
   let ball = null, particles = [], state = 'intro', lastTime = 0;
   let shotDelay = 0.8, keys = {}, pointerDown = false, soundOn = false;
   let feedback = '', feedbackTime = 0, audioCtx = null;
+  // Invalidates delayed shot callbacks when a level is restarted.
+  let roundId = 0;
   const W = 900, H = 540, goal = { x:125, y:65, w:650, h:260 };
   const keeper = { y:365, w:118, h:48, speed:560 };
   const current = () => levels[levelIndex];
@@ -39,6 +41,7 @@
   }
   function hideOverlay() { $('overlay').classList.add('hidden'); }
   function startLevel() {
+    roundId++;
     saves = 0; shots = 0; keeperX = W/2; ball = null; particles = [];
     shotDelay = 0.8; feedback = ''; state = 'playing';
     updateHud(); hideOverlay();
@@ -62,8 +65,9 @@
       playTone(180, .16); $('hintText').textContent = 'The ball got past you. Reset your position!';
     }
     feedbackTime = 0.8; updateHud();
+    const shotRoundId = roundId;
     setTimeout(() => {
-      if (state !== 'playing') return;
+      if (shotRoundId !== roundId || state !== 'playing') return;
       ball = null;
       if (shots >= current().shots) finishLevel();
       else shotDelay = 0.65;
