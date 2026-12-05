@@ -118,8 +118,10 @@
   }
   canvas.addEventListener('pointerdown', e => { pointerDown=true; canvas.setPointerCapture(e.pointerId); pointerMove(e); });
   canvas.addEventListener('pointermove', e => { if(pointerDown) pointerMove(e); });
-  canvas.addEventListener('pointerup', () => pointerDown=false);
-  canvas.addEventListener('pointercancel', () => pointerDown=false);
+  const releasePointer = () => { pointerDown = false; };
+  canvas.addEventListener('pointerup', releasePointer);
+  canvas.addEventListener('pointercancel', releasePointer);
+  canvas.addEventListener('lostpointercapture', releasePointer);
   window.addEventListener('keydown', e => { keys[e.key.toLowerCase()]=true; if(['ArrowLeft','ArrowRight',' '].includes(e.key)) e.preventDefault(); });
   window.addEventListener('keyup', e => keys[e.key.toLowerCase()]=false);
   $('leftBtn').addEventListener('pointerdown', e=>{e.preventDefault();keys.leftBtn=true;});
