@@ -150,3 +150,71 @@ button:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Stadium-night palette: cobalt blue, vivid lime and clean white. */
+:root {
+  --bg: #080f20;
+  --panel: #111d36;
+  --panel2: #18294a;
+  --line: #30466d;
+  --text: #f4f7ff;
+  --muted: #a7b7d5;
+  --lime: #b9ff5b;
+  --green: #49e0a1;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% -15%, #254b85 0%, transparent 52%),
+    radial-gradient(ellipse at 100% 100%, #19365b 0%, transparent 42%),
+    var(--bg);
+}
+
+.brand-mark {
+  background: linear-gradient(145deg, #e5ff9b, #b9ff5b 55%, #65d78a);
+  color: #10203a;
+}
+
+.hud-card {
+  background: linear-gradient(145deg, #1b3155, #111d36);
+  border-color: #3a5684;
+}
+
+.hud-label,
+.footer {
+  color: #a8bbdc;
+}
+
+.arena-wrap {
+  background: linear-gradient(145deg, #14284a, #0c172d 78%);
+  border-color: #46658e;
+}
+
+.arena {
+  background: linear-gradient(135deg, #164d3a, #123b34 55%, #183d55);
+}
+
+.overlay-card {
+  border-color: #6387ad;
+  background: linear-gradient(145deg, #203b65, #101e39);
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #d7ff82, #a9ed45);
+  color: #14243a;
+  box-shadow: 0 5px 0 #527d35, 0 10px 24px #b9ff5b25;
+}
+
+.sound-btn,
+kbd,
+.mobile-controls button {
+  background: #172a49;
+  border-color: #49648c;
+}
+
+.live-dot,
+.footer-dot {
+  background: #49e0a1;
+  box-shadow: 0 0 12px #49e0a1;
+}
