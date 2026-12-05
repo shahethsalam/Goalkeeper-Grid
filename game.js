@@ -53,6 +53,7 @@
   function hideOverlay() { $('overlay').classList.add('hidden'); }
   function startLevel() {
     roundId++;
+    sparkleIntro();
     saves = 0; shots = 0; saveStreak = 0; keeperX = W/2; ball = null; particles = [];
     shotDelay = 0.8; feedback = ''; state = 'playing';
     updateHud(); hideOverlay();
@@ -128,6 +129,13 @@
   function burst(x,y,color) {
     for(let i=0;i<18;i++) particles.push({x,y,vx:(Math.random()-.5)*230,vy:(Math.random()-.5)*230,life:.55,color});
   }
+  function sparkleIntro() {
+    const colors = ['#f4ff9b','#ffffff','#8fffe0','#a8c7ff','#ffd58a'];
+    for (let i = 0; i < 95; i++) {
+      const angle = Math.random() * Math.PI * 2, speed = 35 + Math.random() * 155;
+      particles.push({x:Math.random()*W,y:Math.random()*H,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:1.1+Math.random()*.9,color:colors[i%colors.length],sparkle:true});
+    }
+  }
   function moveKeeper(x) { keeperX = Math.max(goal.x+keeper.w/2+3, Math.min(goal.x+goal.w-keeper.w/2-3,x)); }
   function pointerMove(e) {
     const rect=canvas.getBoundingClientRect();
@@ -192,7 +200,7 @@
   }
   function draw() {
     drawField(); drawKeeper(); drawBall();
-    particles.forEach(p=>{ctx.globalAlpha=Math.max(0,p.life/.55);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,3,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;
+    particles.forEach(p=>{ctx.globalAlpha=Math.min(1,Math.max(0,p.life/(p.sparkle?1.8:.55)));ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=p.sparkle?13:0;ctx.beginPath();ctx.arc(p.x,p.y,p.sparkle?2.2:3,0,Math.PI*2);ctx.fill();if(p.sparkle){ctx.fillRect(p.x-5,p.y-.6,10,1.2);ctx.fillRect(p.x-.6,p.y-5,1.2,10);}});ctx.shadowBlur=0;ctx.globalAlpha=1;
     if(feedbackTime>0){ctx.save();ctx.textAlign='center';ctx.font='800 30px Manrope';ctx.fillStyle=feedback==='SAVE!'?'#d4ff79':'#ffad8d';ctx.shadowColor='#001';ctx.shadowBlur=12;ctx.fillText(feedback,450,405);ctx.restore();}
     if(state==='playing' && !ball){ctx.fillStyle='#e5f2e6a0';ctx.font='500 13px Manrope';ctx.textAlign='center';ctx.fillText('GET READY…',450,40);}
   }
@@ -221,5 +229,6 @@
     const dt=Math.min((time-lastTime)/1000||0,.033);lastTime=time;
     update(dt);draw();requestAnimationFrame(loop);
   }
+  sparkleIntro();
   updateHud(); requestAnimationFrame(loop);
 })();
