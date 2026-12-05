@@ -72,3 +72,81 @@ kbd { border:1px solid #3c5b49; border-bottom-width:2px; background:#1a3326; bor
   .mobile-controls button:active { background:#315b3d; }
   .footer { font-size:8px; }
 }
+
+
+/* Match-day polish: layered pitch lighting and clearer interactive feedback. */
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, #285b3d 0%, transparent 48%),
+    radial-gradient(ellipse at 100% 100%, #142c20 0%, transparent 42%),
+    var(--bg);
+}
+
+.brand-mark {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #e4ff9b, var(--lime) 55%, #8bcf4b);
+  box-shadow: 0 0 0 5px #c5f36a12, 0 8px 28px #c5f36a35;
+}
+
+.hud-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.hud-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--lime), transparent);
+  opacity: .8;
+}
+
+.hud-card:hover {
+  transform: translateY(-2px);
+  border-color: #6b9c70;
+  box-shadow: 0 10px 24px #0003;
+}
+
+.arena-wrap {
+  background: linear-gradient(145deg, #10251b, #091911 75%);
+  box-shadow: 0 24px 70px #0006, inset 0 1px #ffffff0a;
+}
+
+.arena {
+  box-shadow: inset 0 0 35px #00190d55, 0 0 0 1px #d5f5dc12;
+}
+
+.primary-btn,
+.mobile-controls button,
+.sound-btn,
+.text-btn {
+  transition: transform .16s ease, filter .16s ease, background .16s ease, border-color .16s ease;
+}
+
+.primary-btn:hover,
+.mobile-controls button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.primary-btn:active,
+.mobile-controls button:active {
+  transform: translateY(1px) scale(.98);
+}
+
+button:focus-visible {
+  outline: 3px solid #e4ff9b;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
