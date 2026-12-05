@@ -18,6 +18,8 @@
   let ball = null, particles = [], state = 'intro', lastTime = 0;
   let shotDelay = 0.8, keys = {}, pointerDown = false, soundOn = false;
   let feedback = '', feedbackTime = 0, audioCtx = null;
+  let saveStreak = 0;
+  let bestStreak = Number(localStorage.getItem('goalkeeper-grid-best-streak')) || 0;
   // Invalidates delayed shot callbacks when a level is restarted.
   let roundId = 0;
   const W = 900, H = 540, goal = { x:125, y:65, w:650, h:260 };
@@ -25,6 +27,15 @@
   const current = () => levels[levelIndex];
 
   function updateHud() {
+    let streakCard = $('streakValue');
+    if (!streakCard) {
+      const card = document.createElement('div');
+      card.className = 'hud-card';
+      card.innerHTML = '<span class="hud-label">STREAK / BEST</span><strong id="streakValue">0 / 0</strong>';
+      document.querySelector('.hud').appendChild(card);
+      streakCard = $('streakValue');
+    }
+    streakCard.textContent = saveStreak + ' / ' + bestStreak;
     $('levelValue').textContent = String(levelIndex + 1).padStart(2,'0') + ' / 08';
     $('savesValue').textContent = saves;
     $('shotsValue').textContent = shots + ' / ' + current().shots;
@@ -42,7 +53,7 @@
   function hideOverlay() { $('overlay').classList.add('hidden'); }
   function startLevel() {
     roundId++;
-    saves = 0; shots = 0; keeperX = W/2; ball = null; particles = [];
+    saves = 0; shots = 0; saveStreak = 0; keeperX = W/2; ball = null; particles = [];
     shotDelay = 0.8; feedback = ''; state = 'playing';
     updateHud(); hideOverlay();
     $('hintText').textContent = 'Track the ball and get in its path!';
@@ -58,9 +69,15 @@
     if (!ball || ball.resolved) return;
     ball.resolved = true; shots++;
     if (saved) {
-      saves++; feedback = 'SAVE!'; burst(ball.x, ball.y, '#d4ff79');
+      saves++; saveStreak++;
+      if (saveStreak > bestStreak) {
+        bestStreak = saveStreak;
+        try { localStorage.setItem('goalkeeper-grid-best-streak', String(bestStreak)); } catch (e) {}
+      }
+      feedback = saveStreak >= 3 ? saveStreak + ' IN A ROW!' : 'SAVE!'; burst(ball.x, ball.y, '#d4ff79');
       playTone(660, .09); $('hintText').textContent = 'Great save! Get ready for the next shot.';
     } else {
+      saveStreak = 0;
       feedback = 'GOAL!'; burst(ball.x, ball.y, '#ff986e');
       playTone(180, .16); $('hintText').textContent = 'The ball got past you. Reset your position!';
     }
