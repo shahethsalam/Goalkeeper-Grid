@@ -36,9 +36,16 @@
       streakCard = $('streakValue');
     }
     streakCard.textContent = saveStreak + ' / ' + bestStreak;
+    if (!$('accuracyValue')) {
+      const card = document.createElement('div');
+      card.className = 'hud-card';
+      card.innerHTML = '<span class="hud-label">SAVE ACCURACY</span><strong id="accuracyValue">—</strong>';
+      document.querySelector('.hud').appendChild(card);
+    }
     $('levelValue').textContent = String(levelIndex + 1).padStart(2,'0') + ' / 08';
     $('savesValue').textContent = saves;
     $('shotsValue').textContent = shots + ' / ' + current().shots;
+    $('accuracyValue').textContent = shots ? Math.round(saves / shots * 100) + '%' : '—';
     $('targetValue').textContent = current().target + ' saves';
     $('levelName').textContent = current().name;
   }
