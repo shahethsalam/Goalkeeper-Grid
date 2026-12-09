@@ -20,7 +20,7 @@ h1 { margin:0; font-size:clamp(20px, 4vw, 27px); letter-spacing:-1.2px; }
 h1 span { color:var(--lime); }
 .sound-btn { border:1px solid var(--line); background:#10231c; color:var(--muted); padding:10px 14px; border-radius:10px; font:600 12px Manrope; cursor:pointer; }
 .sound-btn:hover { border-color:var(--lime); color:var(--text); }
-.hud { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:15px; }
+.hud { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:10px; margin-bottom:15px; }
 .hud-card { background:linear-gradient(145deg,#142b22,#0e2019); border:1px solid var(--line); border-radius:12px; padding:12px 15px; }
 .hud-label { display:block; color:#83a18f; font:500 9px 'DM Mono',monospace; letter-spacing:1.5px; margin-bottom:5px; }
 .hud-card strong { font-size:17px; letter-spacing:-.4px; }
