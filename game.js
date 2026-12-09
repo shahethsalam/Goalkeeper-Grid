@@ -109,6 +109,19 @@
     updateHud();
   }
   function defaultStart() { $('startBtn').onclick = defaultStart; startLevel(); }
+  // Quick recovery control: return the keeper to the middle of the goal.
+  const centerBtn = document.createElement('button');
+  centerBtn.id = 'centerKeeperBtn';
+  centerBtn.className = 'text-btn';
+  centerBtn.type = 'button';
+  centerBtn.textContent = '◎ Center keeper';
+  centerBtn.setAttribute('aria-label', 'Move goalkeeper to the center of the goal');
+  $('restartBtn').parentElement.insertBefore(centerBtn, $('restartBtn'));
+  centerBtn.addEventListener('click', () => {
+    moveKeeper(W / 2);
+    $('hintText').textContent = 'Keeper centered. Track the next shot!';
+  });
+
   $('startBtn').addEventListener('click', defaultStart);
   $('restartBtn').addEventListener('click', () => { $('startBtn').onclick=defaultStart; startLevel(); });
   $('soundBtn').addEventListener('click', () => {
