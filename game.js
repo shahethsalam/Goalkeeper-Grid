@@ -20,6 +20,7 @@
   let feedback = '', feedbackTime = 0, audioCtx = null;
   let saveStreak = 0;
   let bestStreak = Number(localStorage.getItem('goalkeeper-grid-best-streak')) || 0;
+  let bestLevel = Math.max(1, Math.min(8, Number(localStorage.getItem('goalkeeper-grid-best-level')) || 1));
   // Invalidates delayed shot callbacks when a level is restarted.
   let roundId = 0;
   const W = 900, H = 540, goal = { x:125, y:65, w:650, h:260 };
@@ -48,6 +49,7 @@
     $('accuracyValue').textContent = shots ? Math.round(saves / shots * 100) + '%' : '—';
     $('targetValue').textContent = current().target + ' saves';
     $('levelName').textContent = current().name;
+    if ($('bestLevelValue')) $('bestLevelValue').textContent = String(bestLevel).padStart(2, '0') + ' / 08';
   }
   function showOverlay(icon, eyebrow, title, message, button) {
     $('overlayIcon').textContent = icon;
@@ -102,6 +104,8 @@
     state = 'result';
     const passed = saves >= current().target;
     if (passed) {
+      bestLevel = Math.max(bestLevel, levelIndex + 1);
+      try { localStorage.setItem('goalkeeper-grid-best-level', String(bestLevel)); } catch (e) {}
       if (levelIndex === levels.length-1) {
         showOverlay('🏆','CHAMPION','Grid Master!','You completed all 8 levels with '+saves+' saves in the final round. Incredible goalkeeping!','Play Again');
         $('startBtn').onclick = () => { levelIndex=0; $('startBtn').onclick=defaultStart; startLevel(); };
