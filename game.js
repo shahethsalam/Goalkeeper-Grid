@@ -35,7 +35,7 @@
       document.querySelector('.hud').appendChild(card);
       streakCard = $('streakValue');
     }
-    streakCard.textContent = saveStreak + ' / ' + bestStreak;
+    streakCard.querySelector('strong').textContent = saveStreak + ' / ' + bestStreak;
     if (!$('accuracyValue')) {
       const card = document.createElement('div');
       card.className = 'hud-card';
