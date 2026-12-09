@@ -218,3 +218,13 @@ kbd,
   background: #49e0a1;
   box-shadow: 0 0 12px #49e0a1;
 }
+
+
+@media (max-width: 560px) {
+  .hud {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hud-card strong {
+    font-size: clamp(16px, 4.4vw, 22px);
+  }
+}
