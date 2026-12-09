@@ -228,3 +228,8 @@ kbd,
     font-size: clamp(16px, 4.4vw, 22px);
   }
 }
+
+
+#gameCanvas {
+  touch-action: none;
+}
