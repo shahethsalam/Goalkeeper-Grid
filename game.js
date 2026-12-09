@@ -158,6 +158,7 @@
   }
   function moveKeeper(x) { keeperX = Math.max(goal.x+keeper.w/2+3, Math.min(goal.x+goal.w-keeper.w/2-3,x)); }
   function pointerMove(e) {
+    if (state !== 'playing') return;
     const rect=canvas.getBoundingClientRect();
     moveKeeper((e.clientX-rect.left)/rect.width*W);
   }
