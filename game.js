@@ -169,6 +169,9 @@
   canvas.addEventListener('lostpointercapture', releasePointer);
   window.addEventListener('keydown', e => { keys[e.key.toLowerCase()]=true; if(['ArrowLeft','ArrowRight',' '].includes(e.key)) e.preventDefault(); });
   window.addEventListener('keyup', e => keys[e.key.toLowerCase()]=false);
+  const clearHeldControls = () => { keys = {}; pointerDown = false; };
+  window.addEventListener('blur', clearHeldControls);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clearHeldControls(); });
   $('leftBtn').addEventListener('pointerdown', e=>{e.preventDefault();keys.leftBtn=true;});
   $('rightBtn').addEventListener('pointerdown', e=>{e.preventDefault();keys.rightBtn=true;});
   ['leftBtn','rightBtn'].forEach(id=>{ $(id).addEventListener('pointerup',()=>keys[id]=false); $(id).addEventListener('pointerleave',()=>keys[id]=false); $(id).addEventListener('pointercancel',()=>keys[id]=false); });
